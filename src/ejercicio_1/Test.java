@@ -4,16 +4,18 @@ package ejercicio_1;
 
 public class Test {
 
-	public static void main(String[] args) {
-		// Creo mi equipo
-		Equipo a = new Equipo("StringBuilders");
-		// Añado 4 jugadores
-		a.agregarJugadores("Leo", "Pro");
-		a.agregarJugadores("Matias", "Novato");
-		a.agregarJugadores("Martin", "Intermedio");
-		a.agregarJugadores("Felix", "Novato");
-		// Imprimo mi equipo
-		System.out.println(a);
+	public static void init() {
+		// Inyección de dependencias manual
+        IEquipoService miEquipo = new Equipo("StringBuilders");
+
+        // Los jugadores se crean fuera (Single Responsibility) y se añaden
+        miEquipo.agregarJugador(new Jugador("Leo", "Pro"));
+        miEquipo.agregarJugador(new Jugador("Matias", "Novato"));
+        miEquipo.agregarJugador(new Jugador("Martin", "Intermedio"));
+        miEquipo.agregarJugador(new Jugador("Felix", "Novato"));
+
+        // La salida por consola también podría estar en una clase Printer (SRP)
+        System.out.println(miEquipo);
 	}
 
 }
