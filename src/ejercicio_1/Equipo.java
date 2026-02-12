@@ -3,24 +3,27 @@ package ejercicio_1;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Equipo {
+public class Equipo implements IEquipoService {
 	private String name;
-	// Inicializamos una lista de tipo "Jugador"
-	private List<Jugador> Lista_Jugadores;
+	private List<Jugador> lista_Jugadores;
 
 	public Equipo(String name) {
 		this.name = name;
-		Lista_Jugadores = new ArrayList<>();
-	}
-
-	// Metodo para agregar jugadores
-	public void agregarJugadores(String nickname, String rango) {
-		Lista_Jugadores.add(new Jugador(nickname, rango));
+		this.lista_Jugadores = new ArrayList<>();
 	}
 
 	@Override
-	public String toString() {
-		return "Equipo: " + name + ",\nLista_Jugadores=" + Lista_Jugadores;
+	public void agregarJugador(Jugador jugador) {
+		lista_Jugadores.add(jugador);
 	}
 
+	@Override
+	public List<Jugador> obtenerJugadores() {
+		return lista_Jugadores;
+	}
+
+	@Override
+	public String obtenerNombreEquipo() {
+		return this.name;
+	}
 }
