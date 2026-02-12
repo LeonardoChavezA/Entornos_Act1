@@ -4,7 +4,7 @@ package ejercicio_1;
 
 public class Test {
 
-	public static void main(String[] args) {
+	public static void init() {
 		// Creo mi equipo
 		Equipo a = new Equipo("StringBuilders");
 		// Añado 4 jugadores
